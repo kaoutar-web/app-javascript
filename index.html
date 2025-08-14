@@ -1,0 +1,449 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mes Tâches Florales</title>
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@400;700&family=Montserrat:wght@300;400;600&display=swap" rel="stylesheet">
+    
+    <!-- Material Icons -->
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0" />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@24,400,0,0" />
+    
+    <!-- Animate.css -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css"/>
+    
+    <style>
+        :root {
+            --primary-dark: #d63384;
+            --primary: #e83e8c;
+            --primary-light: #f8bbd0;
+            --primary-very-light: #fce4ec;
+            --accent: #ff80ab;
+            --text-dark: #880e4f;
+            --text-light: #f8bbd0;
+        }
+        
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: 'Montserrat', sans-serif;
+            background: linear-gradient(135deg, var(--primary-very-light), white);
+            min-height: 100vh;
+            overflow-x: hidden;
+            position: relative;
+        }
+        
+        /* Fleurs animées en fond */
+        .flower {
+            position: absolute;
+            opacity: 0.7;
+            z-index: -1;
+            animation: float 15s infinite linear;
+        }
+        
+        @keyframes float {
+            0% { transform: translateY(0) rotate(0deg); }
+            50% { transform: translateY(-20px) rotate(180deg); }
+            100% { transform: translateY(0) rotate(360deg); }
+        }
+        
+        .container {
+            max-width: 500px;
+            margin: 30px auto;
+            background: white;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(214, 51, 132, 0.2);
+            position: relative;
+            z-index: 1;
+            backdrop-filter: blur(5px);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+        }
+        
+        .header {
+            background: linear-gradient(135deg, var(--primary-dark), var(--primary));
+            color: white;
+            padding: 20px;
+            font-size: 24px;
+            font-weight: 600;
+            text-align: center;
+            position: relative;
+            font-family: 'Dancing Script', cursive;
+            letter-spacing: 1px;
+            box-shadow: 0 4px 15px rgba(214, 51, 132, 0.3);
+        }
+        
+        .add-btn {
+            position: absolute;
+            right: 20px;
+            top: 50%;
+            transform: translateY(-50%);
+            background-color: white;
+            color: var(--primary-dark);
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+        }
+        
+        .add-btn:hover {
+            transform: translateY(-50%) scale(1.1);
+            box-shadow: 0 4px 15px rgba(214, 51, 132, 0.4);
+        }
+        
+        .task {
+            padding: 15px 20px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            border-bottom: 1px solid #f3f3f3;
+            transition: all 0.3s ease;
+            background: white;
+        }
+        
+        .task:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(232, 62, 140, 0.1);
+        }
+        
+        .donee {
+            background: linear-gradient(90deg, white, var(--primary-very-light));
+            text-decoration: line-through;
+            color: #888;
+        }
+        
+        .task-info {
+            flex: 1;
+            text-align: left;
+        }
+        
+        .task-title {
+            font-weight: 600;
+            color: #333;
+        }
+        
+        .donee .task-title {
+            color: #888;
+        }
+        
+        .date {
+            font-size: 12px;
+            color: var(--primary);
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            margin-top: 3px;
+        }
+        
+        .donee .date {
+            color: #aaa;
+        }
+        
+        .icons {
+            display: flex;
+            gap: 10px;
+        }
+        
+        .icons button {
+            border: none;
+            border-radius: 50%;
+            width: 32px;
+            height: 32px;
+            color: white;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s ease;
+        }
+        
+        .icons button:hover {
+            transform: scale(1.1);
+        }
+        
+        .edit { 
+            background-color: var(--primary-light);
+            color: var(--text-dark);
+        }
+        
+        .done { 
+            background-color: var(--primary);
+        }
+        
+        .delete { 
+            background-color: var(--primary-dark);
+        }
+        
+        .cancel {
+            background-color: var(--primary-dark);
+            color: white;
+        }
+        
+        /* Animation pour les nouvelles tâches */
+        .animate__animated.animate__fadeInUp {
+            --animate-duration: 0.5s;
+        }
+        
+        /* Fleur SVG */
+        .flower-svg {
+            width: 40px;
+            height: 40px;
+            fill: var(--primary-light);
+        }
+    </style>
+</head>
+<body>
+    <!-- Fleurs animées en fond -->
+    <div id="flowers-container"></div>
+    
+    <div class="container animate__animated animate__fadeIn">
+        <div class="header">
+            Mes Belles Tâches
+            <button class="add-btn" id="add-btn">
+                <span class="material-symbols-outlined">add</span>
+            </button>
+        </div>
+        
+        <div id="task-list"></div>
+    </div>
+    
+    <!-- SweetAlert2 pour de belles alertes -->
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    
+    <script>
+        // Charger les tâches depuis le localStorage ou utiliser les valeurs par défaut
+        let tasks = JSON.parse(localStorage.getItem('tasks')) || [
+            { "title": "Lecture d'un livre", "date": "Aujourd'hui", "isDone": false },
+            { "title": "Promenade au parc", "date": "Demain", "isDone": false },
+            { "title": "Cours de yoga", "date": "20/10/2023", "isDone": true },
+            { "title": "Préparer le dîner", "date": "Hier", "isDone": true }
+        ];
+        
+        // Initialiser l'application
+        document.addEventListener('DOMContentLoaded', function() {
+            fillTasksOnPage();
+            createFloatingFlowers(15);
+            
+            // Gestionnaire d'événement pour le bouton d'ajout
+            document.getElementById('add-btn').addEventListener('click', addNewTask);
+        });
+        
+        // Fonction pour sauvegarder les tâches dans le localStorage
+        function saveTasks() {
+            localStorage.setItem('tasks', JSON.stringify(tasks));
+        }
+        
+        // Remplir la liste des tâches
+        function fillTasksOnPage() {
+            let taskList = document.getElementById("task-list");
+            taskList.innerHTML = "";
+            
+            tasks.forEach((task, index) => {
+                const taskElement = document.createElement('div');
+                taskElement.className = `task ${task.isDone ? 'donee' : ''} animate__animated animate__fadeInUp`;
+                taskElement.innerHTML = `
+                    <div class="task-info">
+                        <div class="task-title">${task.title}</div>
+                        <div class="date">🌸 ${task.date}</div>
+                    </div>
+                    <div class="icons">
+                        <button onclick="editTask(${index})" class="edit">
+                            <span class="material-symbols-rounded">edit</span>
+                        </button>
+                        ${task.isDone ? 
+                            `<button onclick="doneTask(${index})" class="cancel">
+                                <span class="material-symbols-outlined">cancel</span>
+                            </button>` : 
+                            `<button onclick="doneTask(${index})" class="done">
+                                <span class="material-symbols-outlined">check</span>
+                            </button>`}
+                        <button onclick="deleteTask(${index})" class="delete">
+                            <span class="material-symbols-outlined">delete</span>
+                        </button>
+                    </div>
+                `;
+                taskList.appendChild(taskElement);
+            });
+        }
+        
+        // Ajouter une nouvelle tâche
+        function addNewTask() {
+            Swal.fire({
+                title: 'Ajouter une nouvelle tâche',
+                input: 'text',
+                inputPlaceholder: 'Nom de la tâche...',
+                showCancelButton: true,
+                confirmButtonColor: 'var(--primary)',
+                cancelButtonColor: 'var(--primary-light)',
+                background: 'white',
+                backdrop: `
+                    rgba(214,51,132,0.4)
+                    url("/images/nyan-cat.gif")
+                    left top
+                    no-repeat
+                `,
+                confirmButtonText: 'Ajouter',
+                cancelButtonText: 'Annuler'
+            }).then((result) => {
+                if (result.isConfirmed && result.value) {
+                    const newTask = {
+                        title: result.value,
+                        date: getFormattedDate(),
+                        isDone: false
+                    };
+                    tasks.unshift(newTask);
+                    saveTasks(); // Sauvegarder dans le localStorage
+                    fillTasksOnPage();
+                    
+                    // Animation de confirmation
+                    Swal.fire({
+                        position: 'top-end',
+                        icon: 'success',
+                        title: 'Tâche ajoutée!',
+                        showConfirmButton: false,
+                        timer: 1500,
+                        background: 'var(--primary-very-light)',
+                        color: 'var(--text-dark)'
+                    });
+                }
+            });
+        }
+        
+        // Supprimer une tâche
+        function deleteTask(index) {
+            Swal.fire({
+                title: 'Êtes-vous sûr?',
+                text: `Vous allez supprimer "${tasks[index].title}"`,
+                icon: 'warning',
+                showCancelButton: true,
+                confirmButtonColor: 'var(--primary-dark)',
+                cancelButtonColor: 'var(--primary-light)',
+                confirmButtonText: 'Oui, supprimer!',
+                cancelButtonText: 'Annuler',
+                background: 'white'
+            }).then((result) => {
+                if (result.isConfirmed) {
+                    tasks.splice(index, 1);
+                    saveTasks(); // Sauvegarder dans le localStorage
+                    fillTasksOnPage();
+                    
+                    // Animation de suppression
+                    Swal.fire({
+                        title: 'Supprimé!',
+                        text: 'Votre tâche a été supprimée.',
+                        icon: 'success',
+                        timer: 1500,
+                        showConfirmButton: false,
+                        background: 'var(--primary-very-light)'
+                    });
+                }
+            });
+        }
+        
+        // Modifier une tâche
+        function editTask(index) {
+            Swal.fire({
+                title: 'Modifier la tâche',
+                input: 'text',
+                inputValue: tasks[index].title,
+                showCancelButton: true,
+                confirmButtonColor: 'var(--primary)',
+                cancelButtonColor: 'var(--primary-light)',
+                inputValidator: (value) => {
+                    if (!value) {
+                        return 'Vous devez écrire quelque chose!';
+                    }
+                }
+            }).then((result) => {
+                if (result.isConfirmed) {
+                    tasks[index].title = result.value;
+                    saveTasks(); // Sauvegarder dans le localStorage
+                    fillTasksOnPage();
+                    
+                    // Animation de modification
+                    const toast = Swal.mixin({
+                        toast: true,
+                        position: 'top-end',
+                        showConfirmButton: false,
+                        timer: 1500,
+                        timerProgressBar: true,
+                        background: 'var(--primary-very-light)'
+                    });
+                    
+                    toast.fire({
+                        icon: 'success',
+                        title: 'Tâche modifiée!'
+                    });
+                }
+            });
+        }
+        
+        // Marquer comme terminée/non terminée
+        function doneTask(index) {
+            tasks[index].isDone = !tasks[index].isDone;
+            saveTasks(); // Sauvegarder dans le localStorage
+            fillTasksOnPage();
+            
+            // Petite animation de feedback
+            const taskElement = document.querySelectorAll('.task')[index];
+            taskElement.classList.add('animate__pulse');
+            setTimeout(() => {
+                taskElement.classList.remove('animate__pulse');
+            }, 500);
+        }
+        
+        // Obtenir la date formatée
+        function getFormattedDate() {
+            const now = new Date();
+            const options = { weekday: 'long', day: 'numeric', month: 'long' };
+            return now.toLocaleDateString('fr-FR', options);
+        }
+        
+        // Créer des fleurs flottantes
+        function createFloatingFlowers(count) {
+            const container = document.getElementById('flowers-container');
+            const colors = ['#ffb6c1', '#ff69b4', '#db7093', '#ff1493', '#ffc0cb'];
+            
+            for (let i = 0; i < count; i++) {
+                const flower = document.createElement('div');
+                flower.className = 'flower';
+                
+                // Position aléatoire
+                const left = Math.random() * 100;
+                const top = Math.random() * 100;
+                const size = Math.random() * 30 + 10;
+                const delay = Math.random() * 15;
+                const duration = Math.random() * 10 + 10;
+                const color = colors[Math.floor(Math.random() * colors.length)];
+                
+                flower.style.left = `${left}vw`;
+                flower.style.top = `${top}vh`;
+                flower.style.width = `${size}px`;
+                flower.style.height = `${size}px`;
+                flower.style.animationDelay = `${delay}s`;
+                flower.style.animationDuration = `${duration}s`;
+                flower.style.color = color;
+                
+                // Utiliser une icône de fleur ou un SVG
+                flower.innerHTML = `
+                    <svg class="flower-svg" viewBox="0 0 24 24">
+                        <path d="M12,2C13.1,2 14,2.9 14,4C14,5.1 13.1,6 12,6C10.9,6 10,5.1 10,4C10,2.9 10.9,2 12,2M15.5,8C16.3,8 17,8.7 17,9.5C17,10.3 16.3,11 15.5,11C14.7,11 14,10.3 14,9.5C14,8.7 14.7,8 15.5,8M8.5,8C9.3,8 10,8.7 10,9.5C10,10.3 9.3,11 8.5,11C7.7,11 7,10.3 7,9.5C7,8.7 7.7,8 8.5,8M19,16V19H16V21H19V24H21V21H24V19H21V16H19M12,11C14,11 15,14 15,16C15,18 14,19 12,19C10,19 9,18 9,16C9,14 10,11 12,11M5.5,11C6.3,11 7,11.7 7,12.5C7,13.3 6.3,14 5.5,14C4.7,14 4,13.3 4,12.5C4,11.7 4.7,11 5.5,11M18.5,11C19.3,11 20,11.7 20,12.5C20,13.3 19.3,14 18.5,14C17.7,14 17,13.3 17,12.5C17,11.7 17.7,11 18.5,11Z" />
+                    </svg>
+                `;
+                
+                container.appendChild(flower);
+            }
+        }
+    </script>
+</body>
+</html>
